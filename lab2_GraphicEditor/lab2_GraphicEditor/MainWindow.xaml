@@ -1,0 +1,32 @@
+﻿<Window x:Class="lab2_GraphicEditor.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Graphic Editor" Height="500" Width="800" KeyDown="Window_KeyDown">
+
+    <DockPanel>
+
+        <StackPanel Orientation="Horizontal" DockPanel.Dock="Top">
+
+            <Button Content="Line" Click="Line_Click"/>
+            <Button Content="Rectangle" Click="Rectangle_Click"/>
+            <Button Content="Ellipse" Click="Ellipse_Click"/>
+
+            <Button Content="Red" Click="Red_Click"/>
+            <Button Content="Green" Click="Green_Click"/>
+            <Button Content="Blue" Click="Blue_Click"/>
+            <Button Content="Yellow" Click="Yellow_Click"/>
+            <Button Content="Black" Click="Black_Click"/>
+
+            <Button Content="Clear" Click="Clear_Click"/>
+
+        </StackPanel>
+
+        <Canvas Name="DrawingCanvas"
+                Background="White"
+                MouseDown="Canvas_MouseDown"
+                MouseMove="Canvas_MouseMove"
+                MouseUp="Canvas_MouseUp"/>
+
+    </DockPanel>
+
+</Window>

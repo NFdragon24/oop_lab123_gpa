@@ -1,0 +1,56 @@
+﻿<Window x:Class="lab1_ToDoApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ToDo App" Height="470" Width="395">
+
+    <StackPanel Margin="20">
+
+        <TextBox x:Name="TaskTextBox"
+                 Width="200"
+                 Margin="0,0,0,10"/>
+
+        <Button Content="Добавить"
+                Width="150"
+                Click="AddTask_Click"/>
+
+        <ListBox ItemsSource="{Binding Tasks}" Margin="0,10,0,0">
+
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+
+                    <StackPanel Orientation="Horizontal">
+
+                        <CheckBox IsChecked="{Binding IsCompleted}"/>
+
+                        <TextBlock Text="{Binding Title}" Margin="5">
+
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+
+                                    <Style.Triggers>
+
+                                        <DataTrigger Binding="{Binding IsCompleted}" Value="True">
+                                            <Setter Property="TextDecorations" Value="Strikethrough"/>
+                                        </DataTrigger>
+
+                                    </Style.Triggers>
+
+                                </Style>
+                            </TextBlock.Style>
+
+                        </TextBlock>
+
+                        <Button Content="Удалить"
+                                Margin="10,0,0,0"
+                                Click="DeleteTask_Click"/>
+
+                    </StackPanel>
+
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+
+        </ListBox>
+
+    </StackPanel>
+
+</Window>
